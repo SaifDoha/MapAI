@@ -95,9 +95,6 @@ export default function RegisterPage() {
             {loading ? 'Création...' : 'Créer mon compte →'}
           </button>
 
-          <p style={{ textAlign: 'center', fontSize: '0.78rem', color: '#aaa', lineHeight: 1.5 }}>
-            En créant un compte, vous acceptez nos <a href="#cgu" style={{ color: '#C00000' }}>CGU</a>.
-          </p>
         </form>
 
         <p style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.875rem', color: '#888' }}>

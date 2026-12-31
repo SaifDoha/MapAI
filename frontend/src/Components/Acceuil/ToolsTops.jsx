@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react'
 import ToolCard from './ToolCard'
 import API_BASE from '../../config'
@@ -46,7 +47,7 @@ export default function TopTools() {
             <h2 className="section-title">Top de la semaine</h2>
             <p className="section-sub">Les outils IA les plus plébiscités par la communauté</p>
           </div>
-          <a href="#Explorer" className="section-link">Voir Plus→</a>
+          <Link to="/explorer" className="section-link">Voir plus →</Link>
         </div>
         {/* ── Loader ── */}
         {loading && (

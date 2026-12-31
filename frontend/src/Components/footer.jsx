@@ -1,15 +1,15 @@
+import { Link } from 'react-router-dom';
 import logo from '../assets/logo.jpeg';
 
 const columns = [
-  { title: 'Plateforme', links: ['Explorer', 'Catégories', 'Top Outils', 'Nouveautés'] },
-  { title: 'Ressources', links: ['Documentation', 'Blog', "Guide d'utilisation", 'FAQ'] },
-  { title: 'Entreprise', links: ['À propos', 'Partenaires', 'Devenir partenaire', 'Contact'] },
-  { title: 'Légal',      links: ['Mentions légales', 'Confidentialité', 'CGU', 'Cookies'] },
+  { title: 'Plateforme', links: [['Explorer les outils', '/explorer'], ['Mes favoris', '/favorites'], ['Soumettre un outil', '/submit']] },
+  { title: 'Compte',     links: [['Connexion', '/login'], ['Créer un compte', '/register'], ["Centre d'aide", '/Aide']] },
 ];
 
 const socialLinks = [
   {
-    label: 'GitHub',
+    label: 'Code sur GitHub',
+    href: 'https://github.com/SaifDoha/MapAI',
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -23,20 +23,8 @@ const socialLinks = [
     ),
   },
   {
-    label: 'Twitter',
-    icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <path d="M23 3a10.9 10.9 0 01-3.14 1.53
-          4.48 4.48 0 00-7.86 3v1
-          A10.66 10.66 0 013 4s-4 9 5 13
-          a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5
-          a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
-      </svg>
-    ),
-  },
-  {
-    label: 'LinkedIn',
+    label: 'LinkedIn de Doha Saif',
+    href: 'https://www.linkedin.com/in/saif-doha-7069a1347',
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -47,7 +35,8 @@ const socialLinks = [
     ),
   },
   {
-    label: 'Email',
+    label: 'Écrire à Doha Saif',
+    href: 'mailto:saifdoha71@gmail.com',
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -77,8 +66,8 @@ export default function Footer() {
               les meilleurs outils d'intelligence artificielle.
             </p>
             <div className="footer-socials">
-              {socialLinks.map(({ label, icon }) => (
-                <a key={label} href="#" className="footer-social-btn" aria-label={label}>
+              {socialLinks.map(({ label, href, icon }) => (
+                <a key={label} href={href} className="footer-social-btn" aria-label={label}>
                   {icon}
                 </a>
               ))}
@@ -90,9 +79,9 @@ export default function Footer() {
             <div key={col.title} className="footer-col">
               <h4 className="footer-col-title">{col.title}</h4>
               <ul className="footer-col-list">
-                {col.links.map((link) => (
-                  <li key={link}>
-                    <a href="#" className="footer-col-link">{link}</a>
+                {col.links.map(([nom, page]) => (
+                  <li key={page}>
+                    <Link to={page} className="footer-col-link">{nom}</Link>
                   </li>
                 ))}
               </ul>
@@ -102,7 +91,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} MapAI. Tous droits réservés.</p>
-          <p>Fait avec ❤️ pour la communauté IA</p>
+          <p>Projet de Doha Saif, FST Mohammedia</p>
         </div>
       </div>
     </footer>

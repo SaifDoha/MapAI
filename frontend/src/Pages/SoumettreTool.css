@@ -1,0 +1,477 @@
+/* ── Page ── */
+.st-page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.st-page-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.st-pill {
+  display: inline-block;
+  background: #fff0f0;
+  color: #C00000;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+
+.st-page-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #111;
+  margin: 0 0 6px;
+}
+
+.st-page-sub {
+  color: #666;
+  font-size: 0.97rem;
+  margin: 0;
+}
+
+/* ── Stepper ── */
+.st-stepper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.st-stepper-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+  min-width: 60px;
+}
+
+.st-stepper-dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: all 0.3s;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.st-stepper-dot.done    { background: #22c55e; color: white; }
+.st-stepper-dot.active  { background: #C00000; color: white; transform: scale(1.15); }
+.st-stepper-dot.pending { background: #e5e5e5; color: #999; }
+
+.st-stepper-label {
+  font-size: 0.72rem;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.st-stepper-label.active  { color: #C00000; font-weight: 700; }
+.st-stepper-label.pending { color: #999; }
+
+.st-stepper-line {
+  position: absolute;
+  top: 19px;
+  left: calc(50% + 22px);
+  right: calc(-50% + 22px);
+  height: 2px;
+  z-index: 0;
+}
+
+.st-stepper-line.done    { background: #22c55e; }
+.st-stepper-line.pending { background: #e5e5e5; }
+
+/* ── Card ── */
+.st-card {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Section titles ── */
+.st-section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 4px;
+}
+
+.st-section-sub {
+  font-size: 0.875rem;
+  color: #888;
+  margin: 0 0 24px;
+}
+
+.st-sub-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #333;
+  margin: 20px 0 12px;
+}
+
+/* ── Fields ── */
+.st-field {
+  margin-bottom: 18px;
+}
+
+.st-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.st-hint {
+  font-size: 0.78rem;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.st-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 9px;
+  border: 1.5px solid #e0e0e0;
+  font-size: 0.9rem;
+  outline: none;
+  background: white;
+  box-sizing: border-box;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.st-input:focus { border-color: #C00000; }
+.st-input.error { border-color: #dc2626; }
+
+.st-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 9px;
+  border: 1.5px solid #e0e0e0;
+  font-size: 0.9rem;
+  outline: none;
+  background: white;
+  box-sizing: border-box;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 100px;
+  transition: border-color 0.2s;
+}
+
+.st-textarea:focus { border-color: #C00000; }
+.st-textarea.error { border-color: #dc2626; }
+
+.st-error-msg {
+  font-size: 0.8rem;
+  color: #dc2626;
+  margin-top: 4px;
+}
+
+.st-char-count {
+  font-size: 0.75rem;
+  color: #999;
+  text-align: right;
+  margin-top: 3px;
+}
+
+/* ── Logo preview ── */
+.st-logo-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #e5e5e5;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.st-logo-preview img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+/* ── Chips ── */
+.st-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.st-chip {
+  padding: 7px 14px;
+  border-radius: 99px;
+  border: 1.5px solid #e0e0e0;
+  background: white;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.st-chip:hover { border-color: #C00000; color: #C00000; }
+.st-chip.active { background: #C00000; color: white; border-color: #C00000; }
+
+/* ── Repeater ── */
+.st-repeater-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 10px;
+  border: 1px solid #f0f0f0;
+}
+
+.st-repeater-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #C00000;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 10px;
+}
+
+.st-repeater-fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.st-repeater-row-inline {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.st-remove-btn {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: color 0.2s;
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+
+.st-remove-btn:hover { color: #dc2626; }
+
+.st-add-btn {
+  background: none;
+  border: 1.5px dashed #e0e0e0;
+  color: #C00000;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 9px 18px;
+  border-radius: 9px;
+  transition: all 0.2s;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.st-add-btn:hover { background: #fff5f5; border-color: #C00000; }
+
+/* ── Pros/Cons ── */
+.st-pros-cons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.st-pros-label { font-size: 0.85rem; font-weight: 700; color: #16a34a; margin-bottom: 8px; }
+.st-cons-label { font-size: 0.85rem; font-weight: 700; color: #dc2626; margin-bottom: 8px; }
+
+.st-inline-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* ── Divider ── */
+.st-divider {
+  border: none;
+  border-top: 1px solid #f0f0f0;
+  margin: 20px 0;
+}
+
+/* ── Nav row ── */
+.st-nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.st-btn-ghost {
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: 1.5px solid #e0e0e0;
+  background: white;
+  color: #555;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.st-btn-ghost:hover { background: #f5f5f5; border-color: #ccc; }
+
+.st-btn-primary {
+  padding: 10px 24px;
+  border-radius: 10px;
+  border: none;
+  background: #C00000;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.st-btn-primary:hover { opacity: 0.88; }
+
+.st-btn-submit {
+  padding: 12px 28px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #A32D2D, #C00000);
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  box-shadow: 0 4px 16px rgba(192,0,0,0.25);
+}
+
+.st-btn-submit:hover { opacity: 0.88; }
+.st-btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Progress ── */
+.st-progress-wrap {
+  background: #f0f0f0;
+  border-radius: 99px;
+  height: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.st-progress-bar {
+  height: 100%;
+  background: #C00000;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+.st-progress-label {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #999;
+  margin-bottom: 12px;
+}
+
+/* ── Success screen ── */
+.st-success-wrap {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.st-success-card {
+  text-align: center;
+  max-width: 480px;
+}
+
+.st-success-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.st-success-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #111;
+  margin: 0 0 12px;
+}
+
+.st-success-sub {
+  color: #666;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  margin: 0 0 28px;
+}
+
+.st-success-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── Login prompt ── */
+.st-login-prompt {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.st-login-card {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  max-width: 420px;
+  width: 100%;
+}
+
+.st-login-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .st-pros-cons { grid-template-columns: 1fr; }
+  .st-stepper-label { display: none; }
+  .st-page-title { font-size: 1.5rem; }
+  .st-card { padding: 1.5rem 1rem; }
+}

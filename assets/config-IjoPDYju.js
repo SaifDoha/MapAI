@@ -1,0 +1,1 @@
+var e=`http://localhost/MapAI/backend/api`;export{e as t};

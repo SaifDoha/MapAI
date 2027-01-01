@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useParams, useLocation, useNavigate } from 'react-router-dom'
 import Header from '../../header'
 import Footer from '../../footer'
@@ -19,26 +19,19 @@ export default function ExplorerPage() {
   const [error, setError]                   = useState(null)
   const [modeAccom, setModeAccom]           = useState(false)
 
-  window.scrollTo({ top: 0, behavior: 'instant' })
+  // Numéro de la dernière demande : une réponse en retard ne remplace pas une recherche plus récente.
+  const derniereDemande = useRef(0)
 
-  useEffect(() => {
-    if (location.state?.modeAccom && location.state?.resultats) {
-      setTools(location.state.resultats)
-      setModeAccom(true)
-      setLoading(false)
-    } else {
-      chargerOutils()
-    }
-  }, [])
-
-  useEffect(() => {
-    setActiveCategory(nom || 'Tous')
-    if (!location.state?.modeAccom) {
-      chargerOutils(nom || 'Tous', searchQuery, pricingFilter)
-    }
-  }, [nom])
+  const allerVers = (categorie, q) => {
+    const recherche = q.trim()
+    navigate({
+      pathname: categorie !== 'Tous' ? `/explorer/${encodeURIComponent(categorie)}` : '/explorer',
+      search: recherche ? `?q=${encodeURIComponent(recherche)}` : '',
+    })
+  }
 
   const chargerOutils = (category = activeCategory, q = searchQuery, pricing = pricingFilter) => {
+    const demande = ++derniereDemande.current
     setLoading(true)
     setModeAccom(false)
     setError(null)
@@ -51,25 +44,46 @@ export default function ExplorerPage() {
     fetch(`${API_BASE}/tools/search.php?${params.toString()}`)
       .then(res => res.json())
       .then(data => {
+        if (demande !== derniereDemande.current) return
         if (data.success) {
           setTools(data.data)
         } else {
           setError("Impossible de charger les outils.")
         }
       })
-      .catch(() => setError("Erreur de connexion au serveur."))
-      .finally(() => setLoading(false))
+      .catch(() => { if (demande === derniereDemande.current) setError("Erreur de connexion au serveur.") })
+      .finally(() => { if (demande === derniereDemande.current) setLoading(false) })
   }
 
+  // La page se met à jour à chaque navigation, même quand on est déjà sur Explorer :
+  // résultats de l'agent, recherche dans l'URL (?q=) ou changement de catégorie.
+  useEffect(() => {
+    const categorie = nom || 'Tous'
+    setActiveCategory(categorie)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+
+    if (location.state?.modeAccom && location.state?.resultats) {
+      derniereDemande.current++
+      setTools(location.state.resultats)
+      setModeAccom(true)
+      setSearchQuery('')
+      setPricingFilter('')
+      setError(null)
+      setLoading(false)
+    } else {
+      const q = new URLSearchParams(location.search).get('q') || ''
+      setSearchQuery(q)
+      chargerOutils(categorie, q, pricingFilter)
+    }
+  }, [location.key])
+
   const handleCategoryChange = (cat) => {
-    setActiveCategory(cat)
-    chargerOutils(cat, searchQuery, pricingFilter)
-    navigate(`/explorer/${cat !== 'Tous' ? cat : ''}`, { replace: true })
+    allerVers(cat, searchQuery)
   }
 
   const handleSearch = (e) => {
     e.preventDefault()
-    chargerOutils(activeCategory, searchQuery, pricingFilter)
+    allerVers(activeCategory, searchQuery)
   }
 
   const handlePricingChange = (pricing) => {
@@ -182,7 +196,7 @@ export default function ExplorerPage() {
               }}>
                 🎯 Résultats personnalisés
                 <button
-                  onClick={() => chargerOutils()}
+                  onClick={() => allerVers(activeCategory, '')}
                   style={{
                     background: 'rgba(255,255,255,0.2)',
                     border: 'none',
